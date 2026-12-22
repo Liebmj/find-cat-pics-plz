@@ -1,0 +1,14 @@
+# Private: pictures, and results derived from them
+Range/
+Sample/
+*.jpg
+*.jpeg
+*.png
+*.heic
+index.sqlite*
+results.html
+
+# Installed by photofinder.cmd
+.local/
+.venv/
+__pycache__/
