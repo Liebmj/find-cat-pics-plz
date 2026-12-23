@@ -21,10 +21,12 @@ import html
 import io
 import os
 import sqlite3
+import ssl
 import stat
 import sys
 import threading
 import time
+import urllib.request
 import warnings
 import webbrowser
 from collections import deque
@@ -34,6 +36,7 @@ from pathlib import Path
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"  # one thread per image; set before numpy loads
 
+import certifi
 import cv2
 import numpy as np
 import pillow_heif
@@ -112,6 +115,10 @@ class Looks:
 
     def __init__(self):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        # Download using certifi's root certificates: an out-of-date Windows may lack GitHub's
+        context = ssl.create_default_context(cafile=certifi.where())
+        urllib.request.install_opener(
+            urllib.request.build_opener(urllib.request.HTTPSHandler(context=context)))
         # Pinned revision; with it and skip_validation, a cached model needs no network at all
         self.model = torch.hub.load(
             "facebookresearch/dinov2:7764ea0f912e53c92e82eb78a2a1631e92725fc8", "dinov2_vits14",
